@@ -27,7 +27,7 @@ This works with **any provider** behind OpenClaw (Claude Code, Codex, Gemini CLI
      }
    }
    ```
-3. Restart the gateway: `openclaw restart`
+3. Restart the gateway: `openclaw gateway restart`
 4. Start pixel-office: `bun run start`
 
 ### Event → State Mapping
