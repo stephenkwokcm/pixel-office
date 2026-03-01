@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Office</title>
+    <style>
+        @font-face {
+            font-family: 'ArkPixel';
+            src: url('/assets/fonts/ark-pixel-12px-proportional-latin.ttf.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'ArkPixel', 'Courier New', monospace;
+            padding: 20px 0;
+            gap: 20px;
+            overflow-x: hidden;
+        }
+        #bottom-panels {
+            display: flex;
+            gap: 20px;
+            width: 1280px;
+            max-width: 95vw;
+        }
+        #game-container {
+            border: 4px solid #e94560;
+            image-rendering: pixelated;
+            width: 1280px;
+            height: 720px;
+            max-width: 95vw;
+            max-height: 70vh;
+            aspect-ratio: 16 / 9;
+        }
+        #game-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+            image-rendering: pixelated;
+            object-fit: contain;
+        }
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100000;
+        }
+        #loading-text {
+            color: #ffd700;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        #loading-progress-container {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 4px;
+        }
+        #loading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560, #ffd700);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        #status-text {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #eee;
+            font-size: 14px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 4px;
+            max-width: 90%;
+            text-align: center;
+            font-family: 'ArkPixel', 'Courier New', monospace;
+        }
+        /* Guest agent list panel */
+        #guest-agent-panel {
+            width: 460px;
+            height: 300px;
+            background: #2c2f3a;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #e94560;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #guest-agent-panel-title {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4a4f5f;
+            margin-bottom: 6px;
+        }
+        #guest-agent-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+        #guest-agent-list::-webkit-scrollbar { width: 6px; }
+        #guest-agent-list::-webkit-scrollbar-track { background: #1a1a2e; }
+        #guest-agent-list::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
+        .guest-agent-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #3a3f4f;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #555;
+        }
+        .guest-agent-name {
+            color: #fff;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* Mobile */
+        @media (max-width: 900px), (pointer: coarse) {
+            html, body { height: 100%; }
+            body {
+                padding: 0;
+                gap: 0;
+                overflow-x: hidden;
+                overflow-y: auto;
+                align-items: stretch;
+            }
+            #game-container {
+                width: 100vw;
+                height: 66.666vh;
+                max-width: 100vw;
+                max-height: 66.666vh;
+                border-width: 0;
+                border-radius: 0;
+                aspect-ratio: auto;
+                flex: 0 0 auto;
+                touch-action: pan-y;
+                overflow: hidden;
+            }
+            #bottom-panels {
+                width: 100vw;
+                max-width: 100vw;
+                min-height: 33.334vh;
+                padding: 10px 10px 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                flex: 0 0 auto;
+            }
+            #guest-agent-panel {
+                width: 100%;
+                height: auto;
+                min-height: 220px;
+            }
+            #guest-agent-panel-title {
+                font-size: 14px;
+            }
+            .guest-agent-item {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+            #status-text {
+                bottom: 8px;
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading overlay -->
+    <div id="loading-overlay">
+        <div id="loading-text">Loading Pixel Office...</div>
+        <div id="loading-progress-container">
+            <div id="loading-progress-bar"></div>
+        </div>
+    </div>
+
+    <div id="game-container"></div>
+
+    <!-- Bottom panels -->
+    <div id="bottom-panels">
+        <!-- Guest agent list (read-only) -->
+        <div id="guest-agent-panel">
+            <div id="guest-agent-panel-title">-- Agents --</div>
+            <div id="guest-agent-list">
+                <div style="color:#9ca3af;font-size:12px;text-align:center;padding:20px 0;">Loading agents...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-text">Loading...</div>
+
+    <script>window.OFFICE_CONFIG = {{CONFIG_JSON}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="/layout.js"></script>
+    <script src="/game.js"></script>
+</body>
+</html>

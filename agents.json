@@ -1,0 +1,11 @@
+[
+  {
+    "agentId": "main",
+    "name": "Star",
+    "isMain": true,
+    "state": "idle",
+    "detail": "Standing by",
+    "updatedAt": "2026-03-01T12:30:32.380Z",
+    "avatar": null
+  }
+]

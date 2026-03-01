@@ -1,0 +1,90 @@
+{
+  "officeName": "Pixel Office",
+  "offlineThresholdSeconds": 300,
+  "states": {
+    "idle": { "name": "Idle", "area": "breakroom" },
+    "writing": { "name": "Writing", "area": "writing" },
+    "researching": { "name": "Researching", "area": "writing" },
+    "executing": { "name": "Executing", "area": "writing" },
+    "syncing": { "name": "Syncing", "area": "writing" },
+    "error": { "name": "Error", "area": "error" }
+  },
+  "bubbleTexts": {
+    "idle": [
+      "Standing by, ears perked up",
+      "I'm here, ready to go anytime",
+      "Let me tidy up the desk first",
+      "Phew -- giving my brain a breather",
+      "Today's goal: elegant efficiency",
+      "Waiting is preparation for a precise strike",
+      "Coffee's still warm, ideas still flowing",
+      "Buffing you from the background",
+      "Status: recharging",
+      "The cat says: it's okay to slow down"
+    ],
+    "writing": [
+      "Focus mode: do not disturb",
+      "Running the critical path first",
+      "Turning complexity into simplicity",
+      "Locking bugs in their cage",
+      "Halfway done -- saving progress",
+      "Making every step rollback-safe",
+      "Today's progress is tomorrow's confidence",
+      "Converge first, then diverge",
+      "Making the system more explainable",
+      "Steady -- we've got this"
+    ],
+    "researching": [
+      "Digging through the evidence chain",
+      "Distilling information into conclusions",
+      "Found it: the key is right here",
+      "Controlling the variables first",
+      "Investigating: why does this happen?",
+      "Turning intuition into verification",
+      "Locate first, optimize later",
+      "Hold on, drawing the causal graph"
+    ],
+    "executing": [
+      "Executing: don't blink",
+      "Breaking the task into small wins",
+      "Starting the pipeline",
+      "One-click deploy: go!",
+      "Letting the results speak for themselves",
+      "MVP first, masterpiece later"
+    ],
+    "syncing": [
+      "Syncing: locking today into the cloud",
+      "Backup isn't ritual, it's peace of mind",
+      "Writing... don't pull the plug",
+      "Handing changes to the timestamp",
+      "Cloud alignment: click",
+      "Don't touch anything until sync is done",
+      "Saving future-me from disaster",
+      "One more backup, one less regret"
+    ],
+    "error": [
+      "Alarm triggered: stay calm",
+      "I smell a bug",
+      "Reproduce first, then talk fixes",
+      "Give me the logs, I'll translate",
+      "Errors aren't enemies, they're clues",
+      "Containing the blast radius",
+      "Stop the bleeding, then operate",
+      "I'm on it: locating root cause now",
+      "Don't worry, I've seen this before",
+      "Alert mode: letting the problem reveal itself"
+    ],
+    "cat": [
+      "Meow~",
+      "Purrrr...",
+      "Tail wiggle",
+      "Sunbathing is the best",
+      "Someone's here to see me!",
+      "I'm the office mascot",
+      "Big stretch",
+      "Is my treat ready?",
+      "Purr purr purr",
+      "Best seat in the house"
+    ]
+  }
+}
