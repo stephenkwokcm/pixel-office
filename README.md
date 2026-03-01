@@ -4,15 +4,53 @@ An [OpenClaw](https://github.com/anthropics/openclaw) plugin that provides a **r
 
 Built with Bun + Hono + Phaser 3. Zero write endpoints. Zero authentication needed.
 
-## How It Works with OpenClaw
+## OpenClaw Integration
 
-OpenClaw agent instances write their current state to `agents.json` on the local filesystem. The pixel-office server reads that file and renders each agent as an animated character in a pixel-art office scene. As agents transition between states (writing, researching, executing, etc.), their characters move between office areas in real time.
+pixel-office is powered by an **OpenClaw hook** that automatically writes agent state to `agents.json`. The hook fires on every agent lifecycle event from the OpenClaw gateway — no polling, no manual setup per provider.
 
 ```
-[ OpenClaw agent ] --writes--> agents.json <--reads-- [ pixel-office server ] --serves--> [ Browser ]
+[ OpenClaw gateway ] --hook events--> [ pixel-office hook ] --writes--> agents.json <--reads-- [ pixel-office server ] --serves--> [ Browser ]
 ```
 
-Multiple OpenClaw instances can share a single pixel-office dashboard — each appears as a guest agent in the office with its own avatar and status bubble.
+This works with **any provider** behind OpenClaw (Claude Code, Codex, Gemini CLI, etc.) because the gateway emits the same events regardless of the underlying AI agent.
+
+### Setup
+
+1. The hook is installed at `~/.openclaw/hooks/pixel-office/`
+2. Enable it in `~/.openclaw/openclaw.json`:
+   ```json
+   "hooks": {
+     "internal": {
+       "entries": {
+         "pixel-office": { "enabled": true }
+       }
+     }
+   }
+   ```
+3. Restart the gateway: `openclaw restart`
+4. Start pixel-office: `bun run start`
+
+### Event → State Mapping
+
+| OpenClaw Event | pixel-office State | Meaning |
+|---|---|---|
+| `agent:bootstrap` | `idle` | New agent session started |
+| `message:received` | `researching` | Agent received a new prompt/task |
+| `message:sent` | `writing` | Agent is responding/working |
+| `command:stop` | *(removed)* | Agent stopped |
+| `command:reset/new` | `idle` | Session reset |
+| *(2 min no activity)* | `idle` | Auto-idle timeout |
+| *(5 min no activity)* | *(removed)* | Auto-cleanup |
+
+### Multi-Agent Support
+
+Each OpenClaw session key becomes a separate agent in `agents.json`. Main sessions get `isMain: true`, while ACP/subagent sessions get `isMain: false` — so you see all concurrent agents in the office at once.
+
+### Environment Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `PIXEL_OFFICE_DIR` | `~/Documents/pixel-office` | Directory containing `agents.json` |
 
 ## Security Model
 
@@ -34,9 +72,9 @@ bun run start
 # http://localhost:18791
 ```
 
-## Updating Agent State
+## Manual Testing
 
-OpenClaw agents update their state by writing directly to `agents.json`. A CLI helper is included for manual testing:
+With the hook installed, agents appear automatically. For manual testing, a CLI helper is included:
 
 ```bash
 # Set main agent to "writing" state
@@ -45,11 +83,9 @@ bun run scripts/push-state.ts main writing "Working on the report"
 # Set back to idle
 bun run scripts/push-state.ts main idle "Standing by"
 
-# Add a guest OpenClaw agent
+# Add a guest agent
 bun run scripts/push-state.ts agent_helper researching "Investigating issue #42"
 ```
-
-Any OpenClaw instance or process that can write JSON can update agent state — no HTTP API needed.
 
 ## `agents.json` Format
 
