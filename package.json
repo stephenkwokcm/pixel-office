@@ -9,7 +9,7 @@
     "push-state": "bun run scripts/push-state.ts"
   },
   "dependencies": {
-    "hono": "^4"
+    "hono": "^5"
   },
   "devDependencies": {
     "@types/bun": "latest"
